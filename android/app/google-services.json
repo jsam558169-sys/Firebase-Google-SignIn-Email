@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "868023426144",
+    "project_id": "sam-project-b8c0b",
+    "storage_bucket": "sam-project-b8c0b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:868023426144:android:dae8daca87468b1a8db705",
+        "android_client_info": {
+          "package_name": "com.example.sam_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGuP5giJTaRmv4mfq-2eZyQmn2XjOvcrI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
