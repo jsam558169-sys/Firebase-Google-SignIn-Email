@@ -12,7 +12,12 @@
           "package_name": "com.example.sam_project"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "868023426144-nepfnvn4mqsb4ue34v81l7m32sb7c9of.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCGuP5giJTaRmv4mfq-2eZyQmn2XjOvcrI"
@@ -20,7 +25,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "868023426144-nepfnvn4mqsb4ue34v81l7m32sb7c9of.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "868023426144-0gul37pep03em7e7vb705tatofbceg8d.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.samProject"
+              }
+            }
+          ]
         }
       }
     }

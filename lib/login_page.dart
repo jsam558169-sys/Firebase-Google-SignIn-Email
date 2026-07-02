@@ -1,0 +1,197 @@
+import 'package:flutter/material.dart';
+import 'package:sam_project/auth_service.dart';
+import 'package:sam_project/home_page.dart';
+import 'package:sam_project/register_page.dart';
+
+class LoginPage extends StatefulWidget {
+  @override
+  _LoginPageState createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final AuthService auth = AuthService();
+  final TextEditingController emailCtrl = TextEditingController();
+  final TextEditingController passwordCtrl = TextEditingController();
+  bool loading = false;
+
+  // --- NEW: Forgot Password Dialog ---
+  void _showForgotPasswordDialog(BuildContext context) {
+    final TextEditingController resetEmailCtrl = TextEditingController();
+    // Prefill the email if they already typed it in the login field
+    resetEmailCtrl.text = emailCtrl.text;
+
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text("Reset Password"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text("Enter your email address to receive a password reset link."),
+            SizedBox(height: 12),
+            TextField(
+              controller: resetEmailCtrl,
+              decoration: InputDecoration(
+                labelText: "Email",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            child: Text("Cancel"),
+            onPressed: () => Navigator.pop(context),
+          ),
+          ElevatedButton(
+            child: Text("Send Link"),
+            onPressed: () async {
+              if (resetEmailCtrl.text.isEmpty) return;
+
+              // Close the dialog first
+              Navigator.pop(context);
+
+              // Call the new resetPassword method
+              final error = await auth.resetPassword(resetEmailCtrl.text);
+
+              // Show feedback to the user
+              if (error == null) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      "Password reset email sent! Check your inbox.",
+                    ),
+                  ),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      "Failed to send reset email. Please check the address.",
+                    ),
+                  ),
+                );
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Login")),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: emailCtrl,
+                decoration: InputDecoration(
+                  labelText: "Email",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              SizedBox(height: 12),
+              TextField(
+                controller: passwordCtrl,
+                obscureText: true,
+                decoration: InputDecoration(
+                  labelText: "Password",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+
+              // --- NEW: Forgot Password Button ---
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  child: Text("Forgot Password?"),
+                  onPressed: () => _showForgotPasswordDialog(context),
+                ),
+              ),
+
+              // -----------------------------------
+              SizedBox(height: 12),
+              ElevatedButton(
+                child: loading
+                    ? CircularProgressIndicator(color: Colors.white)
+                    : Text("Login with Email"),
+                onPressed: () async {
+                  setState(() => loading = true);
+                  final user = await auth.signInWithEmail(
+                    emailCtrl.text,
+                    passwordCtrl.text,
+                  );
+                  setState(() => loading = false);
+
+                  if (user != null) {
+                    if (!user.emailVerified) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            "Please verify your email before logging in.",
+                          ),
+                        ),
+                      );
+                    } else {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (_) => HomePage()),
+                      );
+                    }
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Invalid email or password")),
+                    );
+                  }
+                },
+              ),
+              SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(child: Divider()),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 8),
+                    child: Text("OR"),
+                  ),
+                  Expanded(child: Divider()),
+                ],
+              ),
+              SizedBox(height: 24),
+              ElevatedButton.icon(
+                icon: Icon(Icons.login),
+                label: Text("Sign in with Google"),
+                onPressed: () async {
+                  setState(() => loading = true);
+                  final user = await auth.signInWithGoogle();
+                  setState(() => loading = false);
+                  if (user != null) {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => HomePage()),
+                    );
+                  }
+                },
+              ),
+              SizedBox(height: 12),
+              TextButton(
+                child: Text("Don't have an account? Register"),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => RegisterPage()),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

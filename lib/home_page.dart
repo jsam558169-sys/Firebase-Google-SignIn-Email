@@ -21,7 +21,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Colors.grey,
       appBar: AppBar(
-        title: const Text('Firebase Sam'),
+        title: const Text('Firebase Sam With Google Log in'),
         centerTitle: true,
         backgroundColor: Colors.teal,
         actions: [
