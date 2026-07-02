@@ -14,10 +14,10 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController passwordCtrl = TextEditingController();
   bool loading = false;
 
-  // --- NEW: Forgot Password Dialog ---
+  // Forgot Password
   void _showForgotPasswordDialog(BuildContext context) {
     final TextEditingController resetEmailCtrl = TextEditingController();
-    // Prefill the email if they already typed it in the login field
+    // Prefill the email
     resetEmailCtrl.text = emailCtrl.text;
 
     showDialog(
@@ -51,7 +51,7 @@ class _LoginPageState extends State<LoginPage> {
               // Close the dialog first
               Navigator.pop(context);
 
-              // Call the new resetPassword method
+              // Call new resetPassword method
               final error = await auth.resetPassword(resetEmailCtrl.text);
 
               // Show feedback to the user
@@ -106,7 +106,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
 
-              // --- NEW: Forgot Password Button ---
+              // Forgot Password Button
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
@@ -115,7 +115,6 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
 
-              // -----------------------------------
               SizedBox(height: 12),
               ElevatedButton(
                 child: loading
